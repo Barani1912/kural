@@ -1,0 +1,4 @@
+<resources>
+    <string name="app_name">WhisperFlow</string>
+    <string name="ime_service_label">WhisperFlow Voice Keyboard</string>
+</resources>
