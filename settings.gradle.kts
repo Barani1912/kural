@@ -15,5 +15,5 @@ dependencyResolutionManagement {
     }
 }
 
-rootProject.name = "WhisperFlowMobile"
+rootProject.name = "Kural"
 include(":app")

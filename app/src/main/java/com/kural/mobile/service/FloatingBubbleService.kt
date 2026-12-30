@@ -1,4 +1,4 @@
-package com.whisperflow.mobile.service
+package com.kural.mobile.service
 
 import android.Manifest
 import android.annotation.SuppressLint
@@ -30,9 +30,9 @@ import android.widget.TextView
 import android.widget.Toast
 import androidx.core.app.NotificationCompat
 import androidx.core.content.ContextCompat
-import com.whisperflow.mobile.MainActivity
-import com.whisperflow.mobile.asr.ModelManager
-import com.whisperflow.mobile.asr.TinyAsrEngine
+import com.kural.mobile.MainActivity
+import com.kural.mobile.asr.ModelManager
+import com.kural.mobile.asr.TinyAsrEngine
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.Job
@@ -49,7 +49,7 @@ import kotlin.math.abs
 class FloatingBubbleService : Service() {
 
     companion object {
-        private const val CHANNEL_ID = "whisperflow_bubble_channel"
+        private const val CHANNEL_ID = "kural_bubble_channel"
         private const val NOTIFICATION_ID = 1001
         private const val SAMPLE_RATE = 16000
         private const val CHUNK_SAMPLES = 1600 // 100ms at 16 kHz
@@ -99,7 +99,7 @@ class FloatingBubbleService : Service() {
         )
 
         val notification: Notification = NotificationCompat.Builder(this, CHANNEL_ID)
-            .setContentTitle("WhisperFlow Active")
+            .setContentTitle("Kural Active")
             .setContentText("Tap the floating mic bubble to dictate (EN / தமிழ்)")
             .setSmallIcon(android.R.drawable.ic_btn_speak_now)
             .setContentIntent(openIntent)
@@ -358,7 +358,7 @@ class FloatingBubbleService : Service() {
 
             if (finalText.isNotBlank()) {
                 val clipboard = getSystemService(Context.CLIPBOARD_SERVICE) as ClipboardManager
-                clipboard.setPrimaryClip(ClipData.newPlainText("WhisperFlow", finalText))
+                clipboard.setPrimaryClip(ClipData.newPlainText("Kural", finalText))
                 val tag = detectedLang?.uppercase()?.let { "[$it] " } ?: ""
                 Toast.makeText(
                     this@FloatingBubbleService,
@@ -397,7 +397,7 @@ class FloatingBubbleService : Service() {
         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) {
             val channel = NotificationChannel(
                 CHANNEL_ID,
-                "WhisperFlow Floating Mic",
+                "Kural Floating Mic",
                 NotificationManager.IMPORTANCE_LOW
             )
             val nm = getSystemService(NotificationManager::class.java)

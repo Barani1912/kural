@@ -1,4 +1,4 @@
-package com.whisperflow.mobile.asr
+package com.kural.mobile.asr
 
 import org.json.JSONArray
 import org.json.JSONObject

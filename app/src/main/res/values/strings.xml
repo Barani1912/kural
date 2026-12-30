@@ -1,4 +1,4 @@
 <resources>
-    <string name="app_name">WhisperFlow</string>
-    <string name="ime_service_label">WhisperFlow Voice Keyboard</string>
+    <string name="app_name">Kural</string>
+    <string name="ime_service_label">Kural Voice Keyboard</string>
 </resources>

@@ -5,12 +5,12 @@ plugins {
 }
 
 android {
-    namespace = "com.whisperflow.mobile"
+    namespace = "com.kural.mobile"
     compileSdk = 35
     ndkVersion = "29.0.14206865"
 
     defaultConfig {
-        applicationId = "com.whisperflow.mobile"
+        applicationId = "com.kural.mobile"
         minSdk = 26
         targetSdk = 35
         versionCode = 1
@@ -21,14 +21,14 @@ android {
         }
     }
 
-    val releaseKeystore = file("whisperflow-release.jks")
+    val releaseKeystore = file("kural-release.jks")
     signingConfigs {
         if (releaseKeystore.exists()) {
             create("release") {
                 storeFile = releaseKeystore
-                storePassword = System.getenv("KEYSTORE_PASSWORD") ?: "whisperflow123"
-                keyAlias = System.getenv("KEY_ALIAS") ?: "whisperflow"
-                keyPassword = System.getenv("KEY_PASSWORD") ?: "whisperflow123"
+                storePassword = System.getenv("KEYSTORE_PASSWORD") ?: "kural123"
+                keyAlias = System.getenv("KEY_ALIAS") ?: "kural"
+                keyPassword = System.getenv("KEY_PASSWORD") ?: "kural123"
             }
         }
     }

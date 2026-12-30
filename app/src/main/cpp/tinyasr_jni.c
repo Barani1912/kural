@@ -67,7 +67,7 @@ static uint8_t *read_entire_file(const char *path, size_t *out_len) {
 }
 
 JNIEXPORT jlong JNICALL
-Java_com_whisperflow_mobile_asr_TinyAsrEngine_nativeLoad(
+Java_com_kural_mobile_asr_TinyAsrEngine_nativeLoad(
         JNIEnv *env,
         jobject thiz,
         jstring asrPath,
@@ -103,7 +103,7 @@ Java_com_whisperflow_mobile_asr_TinyAsrEngine_nativeLoad(
 }
 
 JNIEXPORT void JNICALL
-Java_com_whisperflow_mobile_asr_TinyAsrEngine_nativeFree(
+Java_com_kural_mobile_asr_TinyAsrEngine_nativeFree(
         JNIEnv *env,
         jobject thiz,
         jlong modelHandle) {
@@ -114,7 +114,7 @@ Java_com_whisperflow_mobile_asr_TinyAsrEngine_nativeFree(
 }
 
 JNIEXPORT jlong JNICALL
-Java_com_whisperflow_mobile_asr_TinyAsrEngine_nativeSessionNew(
+Java_com_kural_mobile_asr_TinyAsrEngine_nativeSessionNew(
         JNIEnv *env,
         jobject thiz,
         jlong modelHandle,
@@ -133,7 +133,7 @@ Java_com_whisperflow_mobile_asr_TinyAsrEngine_nativeSessionNew(
 }
 
 JNIEXPORT jstring JNICALL
-Java_com_whisperflow_mobile_asr_TinyAsrEngine_nativeSessionPush(
+Java_com_kural_mobile_asr_TinyAsrEngine_nativeSessionPush(
         JNIEnv *env,
         jobject thiz,
         jlong sessionHandle,
@@ -152,7 +152,7 @@ Java_com_whisperflow_mobile_asr_TinyAsrEngine_nativeSessionPush(
 }
 
 JNIEXPORT jstring JNICALL
-Java_com_whisperflow_mobile_asr_TinyAsrEngine_nativeSessionFinish(
+Java_com_kural_mobile_asr_TinyAsrEngine_nativeSessionFinish(
         JNIEnv *env,
         jobject thiz,
         jlong sessionHandle) {
@@ -165,7 +165,7 @@ Java_com_whisperflow_mobile_asr_TinyAsrEngine_nativeSessionFinish(
 }
 
 JNIEXPORT void JNICALL
-Java_com_whisperflow_mobile_asr_TinyAsrEngine_nativeSessionFree(
+Java_com_kural_mobile_asr_TinyAsrEngine_nativeSessionFree(
         JNIEnv *env,
         jobject thiz,
         jlong sessionHandle) {
@@ -176,7 +176,7 @@ Java_com_whisperflow_mobile_asr_TinyAsrEngine_nativeSessionFree(
 }
 
 JNIEXPORT jlong JNICALL
-Java_com_whisperflow_mobile_asr_TinyAsrEngine_nativeLidLoad(
+Java_com_kural_mobile_asr_TinyAsrEngine_nativeLidLoad(
         JNIEnv *env,
         jobject thiz,
         jstring lidPath,
@@ -215,7 +215,7 @@ Java_com_whisperflow_mobile_asr_TinyAsrEngine_nativeLidLoad(
 }
 
 JNIEXPORT jstring JNICALL
-Java_com_whisperflow_mobile_asr_TinyAsrEngine_nativeLidDetect(
+Java_com_kural_mobile_asr_TinyAsrEngine_nativeLidDetect(
         JNIEnv *env,
         jobject thiz,
         jlong lidHandle,
@@ -245,7 +245,7 @@ Java_com_whisperflow_mobile_asr_TinyAsrEngine_nativeLidDetect(
 }
 
 JNIEXPORT void JNICALL
-Java_com_whisperflow_mobile_asr_TinyAsrEngine_nativeLidFree(
+Java_com_kural_mobile_asr_TinyAsrEngine_nativeLidFree(
         JNIEnv *env,
         jobject thiz,
         jlong lidHandle) {

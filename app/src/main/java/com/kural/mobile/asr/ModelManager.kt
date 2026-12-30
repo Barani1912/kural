@@ -1,4 +1,4 @@
-package com.whisperflow.mobile.asr
+package com.kural.mobile.asr
 
 import android.content.Context
 import kotlinx.coroutines.Dispatchers

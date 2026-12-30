@@ -1,4 +1,4 @@
-package com.whisperflow.mobile
+package com.kural.mobile
 
 import android.Manifest
 import android.annotation.SuppressLint
@@ -67,11 +67,11 @@ import androidx.core.content.ContextCompat
 import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.LifecycleEventObserver
 import androidx.lifecycle.compose.LocalLifecycleOwner
-import com.whisperflow.mobile.asr.ModelManager
-import com.whisperflow.mobile.asr.TinyAsrEngine
+import com.kural.mobile.asr.ModelManager
+import com.kural.mobile.asr.TinyAsrEngine
 import android.content.Context
 import android.view.inputmethod.InputMethodManager
-import com.whisperflow.mobile.service.FloatingBubbleService
+import com.kural.mobile.service.FloatingBubbleService
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.Job
 import kotlinx.coroutines.isActive
@@ -91,19 +91,19 @@ class MainActivity : ComponentActivity() {
                     onSurface = Color(0xFFF1F5F9)
                 )
             ) {
-                WhisperFlowScreen()
+                KuralScreen()
             }
         }
     }
 }
 
-private fun isWhisperFlowImeEnabled(context: Context): Boolean {
+private fun isKuralImeEnabled(context: Context): Boolean {
     val imm = context.getSystemService(Context.INPUT_METHOD_SERVICE) as InputMethodManager
     return imm.enabledInputMethodList.any { it.packageName == context.packageName }
 }
 
 @Composable
-fun WhisperFlowScreen() {
+fun KuralScreen() {
     val context = LocalContext.current
     val lifecycleOwner = LocalLifecycleOwner.current
     val scope = rememberCoroutineScope()
@@ -111,7 +111,7 @@ fun WhisperFlowScreen() {
     val modelState by ModelManager.state.collectAsState()
     val modelStatus by ModelManager.statusMessage.collectAsState()
     val bubbleRunning by FloatingBubbleService.isRunning.collectAsState()
-    var imeEnabled by remember { mutableStateOf(isWhisperFlowImeEnabled(context)) }
+    var imeEnabled by remember { mutableStateOf(isKuralImeEnabled(context)) }
 
     var hasMicPermission by remember {
         mutableStateOf(
@@ -141,7 +141,7 @@ fun WhisperFlowScreen() {
                     Manifest.permission.RECORD_AUDIO
                 ) == PackageManager.PERMISSION_GRANTED
                 hasOverlayPermission = Settings.canDrawOverlays(context)
-                imeEnabled = isWhisperFlowImeEnabled(context)
+                imeEnabled = isKuralImeEnabled(context)
             }
         }
         lifecycleOwner.lifecycle.addObserver(observer)
@@ -180,7 +180,7 @@ fun WhisperFlowScreen() {
             verticalArrangement = Arrangement.spacedBy(16.dp)
         ) {
             Text(
-                text = "WhisperFlow Mobile",
+                text = "Kural",
                 style = MaterialTheme.typography.headlineMedium,
                 fontWeight = FontWeight.Bold
             )
@@ -301,7 +301,7 @@ fun WhisperFlowScreen() {
 
                     PermissionRow(
                         title = "3. Voice Keyboard (Any App)",
-                        subtitle = "Enable WhisperFlow Voice Keyboard to dictate directly into any app",
+                        subtitle = "Enable Kural Voice Keyboard to dictate directly into any app",
                         granted = imeEnabled,
                         buttonLabel = "Enable",
                         onClick = {

@@ -1,4 +1,4 @@
-package com.whisperflow.mobile.service
+package com.kural.mobile.service
 
 import android.Manifest
 import android.annotation.SuppressLint
@@ -17,8 +17,8 @@ import android.widget.Button
 import android.widget.LinearLayout
 import android.widget.TextView
 import androidx.core.content.ContextCompat
-import com.whisperflow.mobile.asr.ModelManager
-import com.whisperflow.mobile.asr.TinyAsrEngine
+import com.kural.mobile.asr.ModelManager
+import com.kural.mobile.asr.TinyAsrEngine
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.Job
@@ -28,7 +28,7 @@ import kotlinx.coroutines.isActive
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
 
-class WhisperFlowImeService : InputMethodService() {
+class KuralImeService : InputMethodService() {
 
     private val scope = CoroutineScope(SupervisorJob() + Dispatchers.Main)
     private var statusText: TextView? = null
@@ -61,7 +61,7 @@ class WhisperFlowImeService : InputMethodService() {
         }
 
         val title = TextView(this).apply {
-            text = "WhisperFlow Voice Keyboard"
+            text = "Kural Voice Keyboard"
             textSize = 14f
             setTextColor(Color.parseColor("#94A3B8"))
             layoutParams = LinearLayout.LayoutParams(0, LinearLayout.LayoutParams.WRAP_CONTENT, 1f)
@@ -206,7 +206,7 @@ class WhisperFlowImeService : InputMethodService() {
         if (ContextCompat.checkSelfPermission(this, Manifest.permission.RECORD_AUDIO)
             != PackageManager.PERMISSION_GRANTED
         ) {
-            statusText?.text = "Grant Microphone permission in WhisperFlow app first."
+            statusText?.text = "Grant Microphone permission in Kural app first."
             return
         }
 
